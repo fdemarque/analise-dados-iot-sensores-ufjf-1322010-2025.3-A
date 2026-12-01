@@ -2,6 +2,7 @@
 
 **Protótipo:** https://sentinela-pomba.vercel.app  
 **Documento de Especificação (PDF, ABNT):** [docs/Especificacao_Sentinela_Pomba_Filipe_Demarque.pdf](docs/Especificacao_Sentinela_Pomba_Filipe_Demarque.pdf)  
+**Relatório da Atividade da Unidade 3 (pipeline de pré-processamento, PDF):** [docs/unidade3/Relatorio_Unidade3_Preprocessamento_Filipe_Demarque.pdf](docs/unidade3/Relatorio_Unidade3_Preprocessamento_Filipe_Demarque.pdf)  
 **Autor:** Filipe da Silva Demarque
 
 Protótipo IoT de **monitoramento hidrológico e previsão de cheias para Cataguases/MG**, desenvolvido para a disciplina
@@ -73,6 +74,7 @@ lib/simulador.ts    sensores simulados e cenários
 lib/store.ts        persistência (Google Sheets ou memória), idempotente
 nodered/            fluxo Node-RED do gateway simulado (edge + store-and-forward)
 docs/relatorio/     fontes do documento ABNT (python3 docs/relatorio/build.py gera o PDF)
+docs/unidade3/      Atividade da Unidade 3: pipeline de pré-processamento de vibração (python3 pipeline_vibracao.py && python3 build_relatorio.py)
 docs/sheets-api.md  contrato da API de persistência (Google Sheets)
 ```
 
