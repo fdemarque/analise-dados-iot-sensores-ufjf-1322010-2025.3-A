@@ -1,0 +1,1184 @@
+{
+  "execucao": {
+    "quando": "2026-12-01T00:16:09+00:00",
+    "commit_codigo": "df5e6e0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "semente": 1322010
+  },
+  "parametros": {
+    "fs_hz": 1.0,
+    "fundo_escala_mm_s": 50.0,
+    "faixa_fisica_mm_s": [
+      0.0,
+      50.0
+    ],
+    "corrente_regimes_a": {
+      "parada": 2.0,
+      "parcial": 45.0
+    },
+    "transicao_s": 120,
+    "hampel_janela_s": 61,
+    "hampel_k": 4.0,
+    "evento_persistencia_s": 5,
+    "evento_corrob_ratio": 0.5,
+    "lacuna_curta_s": 5,
+    "lacuna_media_s": 60,
+    "filtro": {
+      "tipo": "butterworth",
+      "ordem": 4,
+      "corte_hz": 0.05,
+      "fase_zero": true
+    },
+    "janela_features_s": 60,
+    "iso10816_zonas_mm_s": {
+      "A/B": 2.8,
+      "B/C": 7.1,
+      "C/D": 11.2
+    }
+  },
+  "etapas": [
+    {
+      "etapa": "1_ingestao",
+      "linhas": 86430,
+      "sha256_bruto": "b431839c82dd784dd5d234ea6bea70624c1118bd35ef83eb23b7b1e59f9408e9"
+    },
+    {
+      "etapa": "2_validacao_estrutural",
+      "fora_de_ordem": 20,
+      "duplicados_removidos": 30,
+      "timestamps_ausentes_na_grade": 0,
+      "amostras_na_grade": 86400
+    },
+    {
+      "etapa": "3_faixa_fisica",
+      "ausentes": 1708,
+      "pct_ausentes": 1.98,
+      "fora_de_faixa": 56
+    },
+    {
+      "etapa": "4_segmentacao_regime",
+      "segmentos": 11,
+      "segundos_por_regime": {
+        "parada": 32400,
+        "partida/transição": 480,
+        "carga parcial": 21323,
+        "carga plena": 32197
+      }
+    },
+    {
+      "etapa": "5_outliers_hampel",
+      "candidatos": 100,
+      "janela_s": 61,
+      "k": 4.0
+    },
+    {
+      "etapa": "6_classificacao_picos",
+      "grupos": 60,
+      "por_classe": {
+        "artefato": 58,
+        "falha_real": 1,
+        "indeterminado": 1
+      }
+    },
+    {
+      "etapa": "6b_validacao_gabarito",
+      "artefatos_verdadeiros": 67,
+      "artefatos_detectados_corretamente": 67,
+      "amostras_falha_real_marcadas_artefato": 2,
+      "amostras_ruido_normal_marcadas_artefato": 11,
+      "eventos_falha_real_detectados": 1
+    },
+    {
+      "etapa": "7_remocao_artefatos",
+      "amostras_anuladas": 80
+    },
+    {
+      "etapa": "8_faltantes",
+      "lacunas_curtas_amostras": 1280,
+      "lacunas_medias_amostras": 87,
+      "nao_imputadas_amostras": 421,
+      "pct_ausente_por_regime": {
+        "parada": 1.48,
+        "partida/transição": 1.67,
+        "carga parcial": 2.56,
+        "carga plena": 2.1
+      }
+    },
+    {
+      "etapa": "9_filtragem",
+      "tipo": "butterworth",
+      "ordem": 4,
+      "corte_hz": 0.05,
+      "fase_zero": true,
+      "desvio_ruido_removido_mm_s": 0.266
+    },
+    {
+      "etapa": "10b_alarme_tendencia",
+      "eventos": 1
+    },
+    {
+      "etapa": "10_11_features_padronizacao",
+      "janelas": 1440,
+      "escala": "robusta (mediana/IQR) por regime",
+      "parametros": {
+        "carga parcial": {
+          "mediana": 2.196,
+          "iqr": 0.1387,
+          "n_janelas": 118
+        },
+        "carga plena": {
+          "mediana": 3.6495,
+          "iqr": 0.2412,
+          "n_janelas": 149
+        }
+      },
+      "zonas_iso": {
+        "A": 895,
+        "B": 512,
+        "C": 27,
+        "D": 0
+      }
+    }
+  ],
+  "eventos": [
+    {
+      "inicio": "2026-11-16T00:11:14+00:00",
+      "fim": "2026-11-16T00:11:15+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 105.667,
+      "excesso_principal": 105.4,
+      "excesso_redundante": 0.06,
+      "delta_temp_c": 0.02,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T00:28:53+00:00",
+      "fim": "2026-11-16T00:28:54+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 95.412,
+      "excesso_principal": 95.15,
+      "excesso_redundante": 0.06,
+      "delta_temp_c": 0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T00:30:09+00:00",
+      "fim": "2026-11-16T00:30:09+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 123.337,
+      "excesso_principal": 123.08,
+      "excesso_redundante": 0.04,
+      "delta_temp_c": -0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T00:31:08+00:00",
+      "fim": "2026-11-16T00:31:09+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 133.127,
+      "excesso_principal": 132.86,
+      "excesso_redundante": -0.0,
+      "delta_temp_c": -0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T01:51:23+00:00",
+      "fim": "2026-11-16T01:51:23+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 62.48,
+      "excesso_principal": 62.21,
+      "excesso_redundante": -0.11,
+      "delta_temp_c": 0.01,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T02:21:15+00:00",
+      "fim": "2026-11-16T02:21:16+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 131.111,
+      "excesso_principal": 130.86,
+      "excesso_redundante": -0.05,
+      "delta_temp_c": -0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T02:33:41+00:00",
+      "fim": "2026-11-16T02:33:42+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 127.907,
+      "excesso_principal": 127.66,
+      "excesso_redundante": 0.05,
+      "delta_temp_c": -0.01,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T03:24:49+00:00",
+      "fim": "2026-11-16T03:24:50+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 119.827,
+      "excesso_principal": 119.56,
+      "excesso_redundante": 0.02,
+      "delta_temp_c": 0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T03:26:54+00:00",
+      "fim": "2026-11-16T03:26:55+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 74.934,
+      "excesso_principal": 74.69,
+      "excesso_redundante": 0.03,
+      "delta_temp_c": 0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T04:02:31+00:00",
+      "fim": "2026-11-16T04:02:31+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 117.664,
+      "excesso_principal": 117.42,
+      "excesso_redundante": -0.04,
+      "delta_temp_c": -0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T04:29:50+00:00",
+      "fim": "2026-11-16T04:29:50+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 65.72,
+      "excesso_principal": 65.45,
+      "excesso_redundante": 0.03,
+      "delta_temp_c": 0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T05:01:14+00:00",
+      "fim": "2026-11-16T05:01:14+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 60.97,
+      "excesso_principal": 60.71,
+      "excesso_redundante": -0.01,
+      "delta_temp_c": 0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T05:03:26+00:00",
+      "fim": "2026-11-16T05:03:26+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 107.54,
+      "excesso_principal": 107.28,
+      "excesso_redundante": 0.03,
+      "delta_temp_c": 0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T06:13:05+00:00",
+      "fim": "2026-11-16T06:13:06+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 71.764,
+      "excesso_principal": 67.96,
+      "excesso_redundante": -0.12,
+      "delta_temp_c": 3.24,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T06:14:16+00:00",
+      "fim": "2026-11-16T06:14:16+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 4.837,
+      "excesso_principal": 1.1,
+      "excesso_redundante": -0.01,
+      "delta_temp_c": 3.01,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T08:00:41+00:00",
+      "fim": "2026-11-16T08:00:42+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 50.832,
+      "excesso_principal": 47.14,
+      "excesso_redundante": 0.25,
+      "delta_temp_c": 0.02,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T08:25:42+00:00",
+      "fim": "2026-11-16T08:25:43+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 116.699,
+      "excesso_principal": 113.29,
+      "excesso_redundante": 0.07,
+      "delta_temp_c": -0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T08:47:00+00:00",
+      "fim": "2026-11-16T08:47:19+00:00",
+      "duracao_s": 20,
+      "pico_mm_s": 23.509,
+      "excesso_principal": 19.77,
+      "excesso_redundante": 17.82,
+      "delta_temp_c": 1.11,
+      "testes": {
+        "persistencia": true,
+        "corroboracao_redundante": true,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "falha_real",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T08:59:01+00:00",
+      "fim": "2026-11-16T08:59:02+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 78.682,
+      "excesso_principal": 75.06,
+      "excesso_redundante": 0.36,
+      "delta_temp_c": 0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T09:11:20+00:00",
+      "fim": "2026-11-16T09:11:20+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 133.434,
+      "excesso_principal": 129.74,
+      "excesso_redundante": 0.23,
+      "delta_temp_c": 0.23,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T09:22:04+00:00",
+      "fim": "2026-11-16T09:22:04+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 4.992,
+      "excesso_principal": 1.17,
+      "excesso_redundante": 0.92,
+      "delta_temp_c": 0.13,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": true,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "indeterminado",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T10:33:44+00:00",
+      "fim": "2026-11-16T10:33:44+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 41.402,
+      "excesso_principal": 39.23,
+      "excesso_redundante": -0.01,
+      "delta_temp_c": -0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T11:05:11+00:00",
+      "fim": "2026-11-16T11:05:12+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 87.178,
+      "excesso_principal": 84.87,
+      "excesso_redundante": 0.0,
+      "delta_temp_c": -0.01,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T11:39:39+00:00",
+      "fim": "2026-11-16T11:39:39+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 3.04,
+      "excesso_principal": 1.02,
+      "excesso_redundante": 0.15,
+      "delta_temp_c": -0.01,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T12:05:57+00:00",
+      "fim": "2026-11-16T12:05:57+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 50.826,
+      "excesso_principal": 50.57,
+      "excesso_redundante": -0.01,
+      "delta_temp_c": -0.35,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T12:12:45+00:00",
+      "fim": "2026-11-16T12:12:46+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 133.12,
+      "excesso_principal": 132.87,
+      "excesso_redundante": -0.05,
+      "delta_temp_c": -0.22,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T12:13:39+00:00",
+      "fim": "2026-11-16T12:13:39+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 26.938,
+      "excesso_principal": 26.68,
+      "excesso_redundante": -0.03,
+      "delta_temp_c": -0.21,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T12:31:33+00:00",
+      "fim": "2026-11-16T12:31:34+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 88.31,
+      "excesso_principal": 88.05,
+      "excesso_redundante": 0.12,
+      "delta_temp_c": -0.06,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T12:41:27+00:00",
+      "fim": "2026-11-16T12:41:27+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 120.699,
+      "excesso_principal": 120.46,
+      "excesso_redundante": 0.0,
+      "delta_temp_c": -0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T13:17:08+00:00",
+      "fim": "2026-11-16T13:17:08+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 4.799,
+      "excesso_principal": 1.38,
+      "excesso_redundante": -0.01,
+      "delta_temp_c": 2.31,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T14:04:45+00:00",
+      "fim": "2026-11-16T14:04:45+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 4.829,
+      "excesso_principal": 1.15,
+      "excesso_redundante": -0.06,
+      "delta_temp_c": 0.02,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T14:20:56+00:00",
+      "fim": "2026-11-16T14:20:57+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 68.022,
+      "excesso_principal": 64.48,
+      "excesso_redundante": 0.3,
+      "delta_temp_c": -0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T14:32:06+00:00",
+      "fim": "2026-11-16T14:32:07+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 106.957,
+      "excesso_principal": 103.54,
+      "excesso_redundante": 0.24,
+      "delta_temp_c": -0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T15:06:48+00:00",
+      "fim": "2026-11-16T15:06:48+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 78.065,
+      "excesso_principal": 74.33,
+      "excesso_redundante": -0.18,
+      "delta_temp_c": 0.38,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T15:35:13+00:00",
+      "fim": "2026-11-16T15:35:13+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 59.899,
+      "excesso_principal": 54.82,
+      "excesso_redundante": -0.18,
+      "delta_temp_c": 4.97,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T15:39:14+00:00",
+      "fim": "2026-11-16T15:39:14+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 84.587,
+      "excesso_principal": 78.67,
+      "excesso_redundante": 0.32,
+      "delta_temp_c": 6.27,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T15:46:38+00:00",
+      "fim": "2026-11-16T15:46:38+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 9.167,
+      "excesso_principal": 1.43,
+      "excesso_redundante": 0.1,
+      "delta_temp_c": 6.63,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T15:49:45+00:00",
+      "fim": "2026-11-16T15:49:45+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 9.604,
+      "excesso_principal": 1.12,
+      "excesso_redundante": -0.55,
+      "delta_temp_c": 5.81,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T15:59:01+00:00",
+      "fim": "2026-11-16T15:59:02+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 94.068,
+      "excesso_principal": 85.62,
+      "excesso_redundante": -0.18,
+      "delta_temp_c": 3.04,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T16:03:22+00:00",
+      "fim": "2026-11-16T16:03:23+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 132.961,
+      "excesso_principal": 124.55,
+      "excesso_redundante": 0.9,
+      "delta_temp_c": 1.73,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T16:24:53+00:00",
+      "fim": "2026-11-16T16:24:53+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 4.676,
+      "excesso_principal": 1.17,
+      "excesso_redundante": 0.25,
+      "delta_temp_c": -0.43,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T16:42:21+00:00",
+      "fim": "2026-11-16T16:42:22+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 65.663,
+      "excesso_principal": 61.95,
+      "excesso_redundante": -0.01,
+      "delta_temp_c": -0.1,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T16:45:43+00:00",
+      "fim": "2026-11-16T16:45:43+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 4.906,
+      "excesso_principal": 1.24,
+      "excesso_redundante": 0.12,
+      "delta_temp_c": -0.07,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T17:32:09+00:00",
+      "fim": "2026-11-16T17:32:09+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 34.561,
+      "excesso_principal": 31.16,
+      "excesso_redundante": -0.13,
+      "delta_temp_c": -0.04,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T17:45:30+00:00",
+      "fim": "2026-11-16T17:45:30+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 68.518,
+      "excesso_principal": 65.08,
+      "excesso_redundante": -0.05,
+      "delta_temp_c": 0.01,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T17:56:49+00:00",
+      "fim": "2026-11-16T17:56:50+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 131.247,
+      "excesso_principal": 127.75,
+      "excesso_redundante": 0.13,
+      "delta_temp_c": 0.19,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga plena"
+    },
+    {
+      "inicio": "2026-11-16T18:34:38+00:00",
+      "fim": "2026-11-16T18:34:39+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 120.652,
+      "excesso_principal": 118.31,
+      "excesso_redundante": 0.5,
+      "delta_temp_c": -0.04,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T18:46:28+00:00",
+      "fim": "2026-11-16T18:46:28+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 3.137,
+      "excesso_principal": 0.94,
+      "excesso_redundante": -0.32,
+      "delta_temp_c": -0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T19:05:01+00:00",
+      "fim": "2026-11-16T19:05:02+00:00",
+      "duracao_s": 2,
+      "pico_mm_s": 135.059,
+      "excesso_principal": 132.98,
+      "excesso_redundante": 0.41,
+      "delta_temp_c": -0.02,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T19:09:30+00:00",
+      "fim": "2026-11-16T19:09:30+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 47.508,
+      "excesso_principal": 45.45,
+      "excesso_redundante": -0.01,
+      "delta_temp_c": -0.02,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T19:47:11+00:00",
+      "fim": "2026-11-16T19:47:11+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 134.789,
+      "excesso_principal": 132.49,
+      "excesso_redundante": 0.35,
+      "delta_temp_c": 0.17,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T19:47:47+00:00",
+      "fim": "2026-11-16T19:47:47+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 3.617,
+      "excesso_principal": 1.32,
+      "excesso_redundante": 0.03,
+      "delta_temp_c": 0.17,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T19:58:35+00:00",
+      "fim": "2026-11-16T19:58:35+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 3.54,
+      "excesso_principal": 1.23,
+      "excesso_redundante": 0.32,
+      "delta_temp_c": 0.03,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T20:43:32+00:00",
+      "fim": "2026-11-16T20:43:32+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 3.333,
+      "excesso_principal": 1.21,
+      "excesso_redundante": -0.61,
+      "delta_temp_c": -0.01,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T20:49:03+00:00",
+      "fim": "2026-11-16T20:49:03+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 93.248,
+      "excesso_principal": 91.19,
+      "excesso_redundante": 0.19,
+      "delta_temp_c": 0.07,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T21:01:56+00:00",
+      "fim": "2026-11-16T21:01:56+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 114.177,
+      "excesso_principal": 112.0,
+      "excesso_redundante": 0.0,
+      "delta_temp_c": 0.22,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T21:16:15+00:00",
+      "fim": "2026-11-16T21:16:15+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 139.703,
+      "excesso_principal": 137.45,
+      "excesso_redundante": -0.05,
+      "delta_temp_c": 0.18,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T21:22:28+00:00",
+      "fim": "2026-11-16T21:22:28+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 3.695,
+      "excesso_principal": 1.35,
+      "excesso_redundante": -0.41,
+      "delta_temp_c": 0.11,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": true,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "carga parcial"
+    },
+    {
+      "inicio": "2026-11-16T22:01:09+00:00",
+      "fim": "2026-11-16T22:01:09+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 101.476,
+      "excesso_principal": 101.23,
+      "excesso_redundante": 0.01,
+      "delta_temp_c": -0.41,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T23:46:44+00:00",
+      "fim": "2026-11-16T23:46:44+00:00",
+      "duracao_s": 1,
+      "pico_mm_s": 121.779,
+      "excesso_principal": 121.54,
+      "excesso_redundante": 0.09,
+      "delta_temp_c": -0.0,
+      "testes": {
+        "persistencia": false,
+        "corroboracao_redundante": false,
+        "plausibilidade_fisica": false,
+        "fora_de_transicao": true
+      },
+      "classe": "artefato",
+      "regime": "parada"
+    },
+    {
+      "inicio": "2026-11-16T15:32:00+00:00",
+      "fim": "2026-11-16T16:10:00+00:00",
+      "duracao_s": 2280,
+      "pico_mm_s": 9.531,
+      "rms_max_mm_s": 8.578,
+      "z_max": 20.4,
+      "zona_iso_max": "C",
+      "delta_temp_c": 16.19,
+      "testes": {
+        "z_robusto>=3_por_3_janelas": true
+      },
+      "classe": "tendencia_degradacao",
+      "regime": "carga plena"
+    }
+  ],
+  "sha256_tratado": "fe217599f53b35cf231aadc4220698c589ef299113e0eb91ad3618371d07e468"
+}
