@@ -430,6 +430,112 @@ def figuras(df, feat, eventos):
     fig.savefig(os.path.join(SAIDA, 'f5_padronizacao.png')); plt.close(fig)
 
 
+# --------------------------------------------------------------------------- comparação de imputação
+METODOS_IMP = ['media_global', 'media_regime', 'mediana_global', 'locf', 'nocb', 'linear', 'spline_cubica',
+               'polinomio_grau9']
+TAMANHOS_LACUNA = [1, 5, 30, 120]
+
+
+def _imputar(metodo, xl, yl, xr, yr, xg, ctx):
+    """xl/yl: contexto à esquerda; xr/yr: contexto à direita; xg: posições da lacuna."""
+    if metodo == 'media_global':
+        return np.full(len(xg), ctx['media_global'])
+    if metodo == 'media_regime':
+        return np.full(len(xg), ctx['media_regime'])
+    if metodo == 'mediana_global':
+        return np.full(len(xg), ctx['mediana_global'])
+    if metodo == 'locf':
+        return np.full(len(xg), yl[-1])
+    if metodo == 'nocb':
+        return np.full(len(xg), yr[0])
+    if metodo == 'linear':
+        return np.interp(xg, [xl[-1], xr[0]], [yl[-1], yr[0]])
+    x, y = np.r_[xl, xr], np.r_[yl, yr]
+    if metodo == 'spline_cubica':
+        from scipy.interpolate import CubicSpline
+        return CubicSpline(x, y)(xg)
+    if metodo == 'polinomio_grau9':
+        c, esc = x.mean(), (x.max() - x.min()) / 2
+        return np.polyval(np.polyfit((x - c) / esc, y, 9), (xg - c) / esc)
+    raise ValueError(metodo)
+
+
+def comparar_imputacao(df, rng, n=200, ctx_s=30):
+    """Apaga trechos válidos conhecidos, imputa com cada método e compara com o valor que foi apagado."""
+    v = df['vib_limpo'].to_numpy()
+    reg = df['regime'].to_numpy()
+    seg = df['segmento'].to_numpy()
+    valido = ~np.isnan(v) & (df['flag'].to_numpy() == '') & np.isin(reg, [2, 3])
+    mg, medg = float(np.nanmean(v)), float(np.nanmedian(v))
+    media_reg = {r: float(np.nanmean(v[reg == r])) for r in (2, 3)}
+    res = {m: {} for m in METODOS_IMP}
+    for L in TAMANHOS_LACUNA:
+        tot = L + 2 * ctx_s
+        ok = np.convolve(valido.astype(int), np.ones(tot, int), 'valid') == tot
+        ini = np.flatnonzero(ok)
+        ini = ini[seg[ini] == seg[ini + tot - 1]]
+        escolhidos = rng.choice(ini, n, replace=False)
+        erros = {m: [] for m in METODOS_IMP}
+        razao = {m: [] for m in METODOS_IMP}
+        for i0 in escolhidos:
+            xl = np.arange(i0, i0 + ctx_s); xg = np.arange(i0 + ctx_s, i0 + ctx_s + L); xr = np.arange(xg[-1] + 1, xg[-1] + 1 + ctx_s)
+            verd = v[xg]
+            ctx = {'media_global': mg, 'mediana_global': medg, 'media_regime': media_reg[int(reg[i0])]}
+            for m in METODOS_IMP:
+                est = _imputar(m, xl, v[xl], xr, v[xr], xg, ctx)
+                erros[m].append(est - verd)
+                if L >= 30:
+                    razao[m].append(np.std(est) / np.std(verd))
+        for m in METODOS_IMP:
+            e = np.concatenate(erros[m])
+            res[m][str(L)] = {'rmse': round(float(np.sqrt(np.mean(e ** 2))), 3),
+                              'erro_max': round(float(np.max(np.abs(e))), 2),
+                              'razao_desvio': round(float(np.mean(razao[m])), 2) if razao[m] else None}
+
+    # Ordem das etapas: imputar ANTES de remover artefatos (lacuna de 5 s logo após um pico espúrio)
+    bruto = df['vib_bruto'].to_numpy()
+    flag = df['flag'].to_numpy()
+    ordem = {'linear': {'antes': [], 'depois': []}, 'spline_cubica': {'antes': [], 'depois': []}}
+    art = np.flatnonzero(flag == 'pico_artefato')
+    fins = [i for i in art if i + 1 < len(flag) and flag[i + 1] != 'pico_artefato' and reg[i] in (2, 3)]
+    for f in fins:
+        xg = np.arange(f + 1, f + 6); xl = np.arange(f - ctx_s + 1, f + 1); xr = np.arange(f + 6, f + 6 + ctx_s)
+        if np.isnan(v[xg]).any() or np.isnan(v[xr]).any() or seg[xl[0]] != seg[xr[-1]]:
+            continue
+        for m in ordem:
+            yl_b = bruto[xl]
+            if np.isnan(yl_b).any():
+                continue
+            ordem[m]['antes'].append(_imputar(m, xl, yl_b, xr, bruto[xr], xg, {}) - v[xg])
+            ok = ~np.isnan(v[xl])
+            ordem[m]['depois'].append(_imputar(m, xl[ok], v[xl][ok], xr, v[xr], xg, {}) - v[xg])
+    ordem_res = {m: {k: round(float(np.sqrt(np.mean(np.concatenate(e) ** 2))), 2) for k, e in d.items()}
+                 for m, d in ordem.items()}
+    ordem_res['casos'] = len(ordem['linear']['antes'])
+    return {'lacunas_por_tamanho': n, 'contexto_s': ctx_s, 'metodos': res, 'ordem_etapas': ordem_res}
+
+
+def figura_imputacao(cmp):
+    nomes = {'media_global': 'média\nglobal', 'media_regime': 'média\ndo regime', 'mediana_global': 'mediana\nglobal',
+             'locf': 'LOCF', 'nocb': 'NOCB', 'linear': 'linear', 'spline_cubica': 'spline\ncúbica',
+             'polinomio_grau9': 'polinômio\ngrau 9'}
+    fig, ax = plt.subplots(figsize=(7.2, 2.9))
+    larg = 0.8 / len(TAMANHOS_LACUNA)
+    cores = ['#c6dbef', '#6baed6', '#2171b5', '#08306b']
+    x = np.arange(len(METODOS_IMP))
+    for j, L in enumerate(TAMANHOS_LACUNA):
+        y = [cmp['metodos'][m][str(L)]['rmse'] for m in METODOS_IMP]
+        ax.bar(x + (j - 1.5) * larg, y, larg, color=cores[j], label=f'lacuna {L} s')
+    ax.set_yscale('log')
+    ax.set_xticks(x, [nomes[m] for m in METODOS_IMP], fontsize=7.5)
+    ax.set_ylabel('RMSE (mm/s, log)')
+    ax.axhline(0.35, ls='--', lw=0.7, color='#b03a2e', label='ruído do sensor (σ = 0,35 mm/s)')
+    ax.set_ylim(0.25, 60)
+    ax.legend(fontsize=7, frameon=False, ncol=3, loc='upper left')
+    fig.tight_layout()
+    fig.savefig(os.path.join(SAIDA, 'f6_comparacao_imputacao.png')); plt.close(fig)
+
+
 def versao_codigo():
     try:
         return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=AQUI, text=True).strip()
@@ -443,6 +549,9 @@ def main():
     bruto = simular(rng)
     df, feat, eventos, log = pipeline(bruto)
     figuras(df, feat, eventos)
+    cmp = comparar_imputacao(df, np.random.default_rng(SEMENTE + 1))
+    figura_imputacao(cmp)
+    log.append({'etapa': '8b_comparacao_imputacao', **cmp})
 
     auditoria = {
         'execucao': {'quando': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'commit_codigo': versao_codigo(),
