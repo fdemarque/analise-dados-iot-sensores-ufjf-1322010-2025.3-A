@@ -1,7 +1,7 @@
 {
   "execucao": {
-    "quando": "2026-12-01T00:16:09+00:00",
-    "commit_codigo": "df5e6e0",
+    "quando": "2026-12-01T00:30:58+00:00",
+    "commit_codigo": "9148c71",
     "python": "3.13.18",
     "numpy": "2.5.3",
     "pandas": "3.0.5",
@@ -140,6 +140,200 @@
         "B": 512,
         "C": 27,
         "D": 0
+      }
+    },
+    {
+      "etapa": "8b_comparacao_imputacao",
+      "lacunas_por_tamanho": 200,
+      "contexto_s": 30,
+      "metodos": {
+        "media_global": {
+          "1": {
+            "rmse": 1.638,
+            "erro_max": 6.71,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 1.539,
+            "erro_max": 6.88,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 1.721,
+            "erro_max": 7.08,
+            "razao_desvio": 0.0
+          },
+          "120": {
+            "rmse": 1.422,
+            "erro_max": 7.08,
+            "razao_desvio": 0.0
+          }
+        },
+        "media_regime": {
+          "1": {
+            "rmse": 0.869,
+            "erro_max": 4.93,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 0.79,
+            "erro_max": 5.09,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 0.954,
+            "erro_max": 5.3,
+            "razao_desvio": 0.0
+          },
+          "120": {
+            "rmse": 0.713,
+            "erro_max": 5.3,
+            "razao_desvio": 0.0
+          }
+        },
+        "mediana_global": {
+          "1": {
+            "rmse": 1.57,
+            "erro_max": 6.61,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 1.471,
+            "erro_max": 6.78,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 1.654,
+            "erro_max": 6.98,
+            "razao_desvio": 0.0
+          },
+          "120": {
+            "rmse": 1.353,
+            "erro_max": 6.98,
+            "razao_desvio": 0.0
+          }
+        },
+        "locf": {
+          "1": {
+            "rmse": 0.497,
+            "erro_max": 1.35,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 0.491,
+            "erro_max": 1.73,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 0.516,
+            "erro_max": 1.85,
+            "razao_desvio": 0.0
+          },
+          "120": {
+            "rmse": 0.567,
+            "erro_max": 6.31,
+            "razao_desvio": 0.0
+          }
+        },
+        "nocb": {
+          "1": {
+            "rmse": 0.474,
+            "erro_max": 1.31,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 0.503,
+            "erro_max": 1.59,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 0.506,
+            "erro_max": 1.84,
+            "razao_desvio": 0.0
+          },
+          "120": {
+            "rmse": 0.714,
+            "erro_max": 5.79,
+            "razao_desvio": 0.0
+          }
+        },
+        "linear": {
+          "1": {
+            "rmse": 0.426,
+            "erro_max": 1.24,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 0.443,
+            "erro_max": 1.54,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 0.462,
+            "erro_max": 1.71,
+            "razao_desvio": 0.36
+          },
+          "120": {
+            "rmse": 0.515,
+            "erro_max": 5.64,
+            "razao_desvio": 0.34
+          }
+        },
+        "spline_cubica": {
+          "1": {
+            "rmse": 0.533,
+            "erro_max": 1.43,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 0.909,
+            "erro_max": 3.23,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 3.745,
+            "erro_max": 34.77,
+            "razao_desvio": 4.37
+          },
+          "120": {
+            "rmse": 11.717,
+            "erro_max": 44.02,
+            "razao_desvio": 16.06
+          }
+        },
+        "polinomio_grau9": {
+          "1": {
+            "rmse": 0.348,
+            "erro_max": 0.84,
+            "razao_desvio": null
+          },
+          "5": {
+            "rmse": 0.377,
+            "erro_max": 1.21,
+            "razao_desvio": null
+          },
+          "30": {
+            "rmse": 0.692,
+            "erro_max": 3.84,
+            "razao_desvio": 0.68
+          },
+          "120": {
+            "rmse": 16.38,
+            "erro_max": 120.75,
+            "razao_desvio": 23.62
+          }
+        }
+      },
+      "ordem_etapas": {
+        "linear": {
+          "antes": 34.98,
+          "depois": 0.41
+        },
+        "spline_cubica": {
+          "antes": 62.36,
+          "depois": 0.78
+        },
+        "casos": 14
       }
     }
   ],
